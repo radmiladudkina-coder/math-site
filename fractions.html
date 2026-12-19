@@ -804,4 +804,108 @@
       else renderBar();
     }
 
-    // Пол
+   // Ползунок: обновляет и торт, и поле ввода
+    slider.addEventListener('input', () => {
+      N = parseInt(slider.value, 10);
+      partsInput.value = N;
+      render();
+    });
+
+    // Ввод с клавиатуры: не мешает стирать цифры, обновляет сразу при корректном числе
+    partsInput.addEventListener('input', () => {
+      const raw = partsInput.value.trim();
+      if (raw === '') return;
+      const num = parseInt(raw, 10);
+      if (!isNaN(num) && num >= 1 && num <= 50) {
+        N = num;
+        slider.value = N;
+        render();
+      }
+    });
+
+    // Если пользователь ввёл >50 или оставил поле пустым и ушёл из него
+    partsInput.addEventListener('blur', () => {
+      let num = parseInt(partsInput.value, 10);
+      if (isNaN(num) || num < 1) num = 1;
+      if (num > 50) num = 50;
+      N = num;
+      partsInput.value = N;
+      slider.value = N;
+      render();
+    });
+
+    modeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        modeBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        mode = btn.dataset.mode;
+        render();
+      });
+    });
+
+    doubleBtn.addEventListener('click', () => {
+      N = Math.min(N * 2, 50);
+      slider.value = N;
+      partsInput.value = N;
+      render();
+    });
+
+    resetBtn.addEventListener('click', () => {
+      selectedArcs = [];
+      baseSelection = { num: 0, den: N };
+      render();
+    });
+
+    render();
+
+    // === КВИЗ ===
+    document.querySelectorAll('.quiz-card').forEach(card => {
+      const correct = card.dataset.answer;
+      const fb = card.querySelector('.feedback');
+      const btns = card.querySelectorAll('.opt-btn');
+      btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          btns.forEach(b => b.classList.remove('correct', 'wrong'));
+          if (btn.dataset.idx === correct) {
+            btn.classList.add('correct');
+            fb.className = 'feedback ok';
+            fb.textContent = '✓ ' + card.dataset.ok;
+          } else {
+            btn.classList.add('wrong');
+            fb.className = 'feedback err';
+            fb.textContent = '✗ ' + card.dataset.err;
+          }
+        });
+      });
+    });
+
+    // === ЗАДАЧИ ===
+    document.querySelectorAll('.task-card').forEach(card => {
+      const ans = card.dataset.answer.trim();
+      const input = card.querySelector('.task-input');
+      const btn = card.querySelector('.check-btn');
+      const fb = card.querySelector('.feedback');
+      const hintBtn = card.querySelector('.hint-toggle');
+      const hintText = card.querySelector('.hint-text');
+
+      btn.addEventListener('click', () => {
+        const val = input.value.trim();
+        if (val === ans) {
+          fb.className = 'feedback ok';
+          fb.textContent = '✓ Отлично! Всё верно.';
+        } else {
+          fb.className = 'feedback err';
+          fb.textContent = '✗ Пока неверно. Попробуй ещё раз или открой подсказку.';
+        }
+      });
+
+      hintBtn.addEventListener('click', () => {
+        const shown = hintText.style.display === 'block';
+        hintText.style.display = shown ? 'none' : 'block';
+        hintBtn.textContent = shown ? 'Показать подсказку' : 'Скрыть подсказку';
+      });
+    });
+  })();
+  </script>
+</body>
+</html>
