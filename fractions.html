@@ -15,6 +15,8 @@
       --muted: #5f6b7d;
       --primary: #3b5bfd;
       --accent: #ff5c97;
+      --success: #12b886;
+      --danger: #fa5252;
       --border: #e3e8f2;
       --shadow: 0 10px 30px rgba(22, 27, 38, 0.05);
     }
@@ -25,7 +27,7 @@
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
       min-height: 100vh;
     }
 
@@ -90,7 +92,7 @@
     main {
       max-width: 860px;
       margin: 0 auto;
-      padding: 36px 24px 64px;
+      padding: 36px 24px 80px;
     }
 
     .lesson-tag {
@@ -110,7 +112,16 @@
       font-size: clamp(26px, 4vw, 36px);
       font-weight: 800;
       letter-spacing: -0.02em;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-heading {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 44px 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .rule-box {
@@ -119,7 +130,7 @@
       border-left: 5px solid var(--primary);
       border-radius: 16px;
       padding: 18px 22px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
       box-shadow: var(--shadow);
       font-size: 15.5px;
       color: #2b3242;
@@ -127,7 +138,7 @@
 
     .rule-box strong { color: var(--primary); }
 
-    /* Интерактивная сцена */
+    /* Интерактивный виджет */
     .widget {
       background: radial-gradient(circle at top, #251d40 0%, #130f24 100%);
       color: #fff;
@@ -145,7 +156,7 @@
       padding: 4px;
       border-radius: 14px;
       gap: 4px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .mode-btn {
@@ -167,11 +178,7 @@
       box-shadow: 0 4px 14px rgba(255, 92, 151, 0.4);
     }
 
-    .widget-header p {
-      margin: 0 0 16px;
-      font-size: 14px;
-      color: #c2b8d9;
-    }
+    .widget-header p { margin: 0 0 14px; font-size: 14px; color: #c2b8d9; }
 
     .fraction-display {
       display: inline-flex;
@@ -211,22 +218,15 @@
       width: 100%;
       max-width: 500px;
       margin: 0 auto;
-      min-height: 300px;
+      min-height: 290px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .stage svg {
-      width: 100%;
-      height: auto;
-      overflow: visible;
-    }
+    .stage svg { width: 100%; height: auto; overflow: visible; }
 
-    .slice-group {
-      cursor: pointer;
-      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .slice-group { cursor: pointer; transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
 
     .laser-border {
       fill: none;
@@ -238,11 +238,7 @@
       pointer-events: none;
     }
 
-    .flame {
-      transform-origin: center bottom;
-      animation: flicker 0.9s infinite alternate ease-in-out;
-    }
-
+    .flame { transform-origin: center bottom; animation: flicker 0.9s infinite alternate ease-in-out; }
     @keyframes flicker {
       0% { transform: scale(1) rotate(-3deg); opacity: 0.9; }
       100% { transform: scale(1.12, 0.95) rotate(3deg); opacity: 1; }
@@ -268,13 +264,22 @@
       font-weight: 600;
     }
 
-    .slider-badge {
-      background: #ff5c97;
+    .parts-input {
+      width: 72px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      border: 2px solid #ff5c97;
+      background: #1a1430;
       color: #fff;
-      padding: 3px 14px;
-      border-radius: 999px;
+      font-family: inherit;
       font-size: 16px;
-      min-width: 44px;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+    }
+
+    .parts-input:focus {
+      box-shadow: 0 0 0 3px rgba(255, 92, 151, 0.35);
     }
 
     input[type="range"] {
@@ -320,17 +325,124 @@
 
     .cw-btn:hover { background: rgba(255,255,255,0.24); }
 
-    .hint-box {
-      margin-top: 24px;
+    /* Карточки теории */
+    .theory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px 22px;
+      border-radius: 18px;
+      padding: 20px;
       box-shadow: var(--shadow);
     }
 
-    .hint-box h3 { font-size: 16px; margin-bottom: 8px; }
-    .hint-box p { font-size: 14.5px; color: var(--muted); }
+    .card h3 { font-size: 16px; margin-bottom: 8px; color: var(--primary); }
+    .card p { font-size: 14.5px; color: #364052; }
+
+    /* Тест и задачи */
+    .quiz-card, .task-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .quiz-q { font-weight: 700; font-size: 16px; margin-bottom: 14px; }
+
+    .quiz-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      border: 1.5px solid var(--border);
+      background: #f8f9fc;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .opt-btn:hover { border-color: var(--primary); background: #eef2ff; }
+    .opt-btn.correct { background: #e6fcf5; border-color: var(--success); color: #087f5b; }
+    .opt-btn.wrong { background: #fff5f5; border-color: var(--danger); color: #c92a2a; }
+
+    .feedback {
+      margin-top: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback.ok { color: #087f5b; display: block; }
+    .feedback.err { color: #c92a2a; display: block; }
+
+    .task-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .task-input {
+      width: 110px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .task-input:focus { border-color: var(--primary); }
+
+    .check-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .check-btn:hover { opacity: 0.92; }
+
+    .hint-toggle {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .hint-text {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 14px;
+      background: #f4f6fb;
+      border-radius: 10px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
@@ -350,9 +462,10 @@
     <h1>Обыкновенные дроби</h1>
 
     <div class="rule-box">
-      <strong>Основное свойство дроби:</strong> если числитель и знаменатель дроби умножить (или разделить) на одно и то же число, величина дроби <strong>не изменится</strong>. Выбери кусок, а потом попробуй сдвинуть ползунок хоть до <strong>50 частей</strong>!
+      <strong>Основное свойство дроби:</strong> если числитель и знаменатель дроби умножить (или разделить) на одно и то же число, величина дроби <strong>не изменится</strong>. Попробуй сам: выбери кусок, а потом двигай ползунок или <strong>впиши любое число от 1 до 50 с клавиатуры</strong>!
     </div>
 
+    <!-- 1. ИНТЕРАКТИВ -->
     <div class="widget">
       <div class="mode-switch">
         <button class="mode-btn active" data-mode="cake">🎂 Торт (вид 3/4)</button>
@@ -360,19 +473,19 @@
       </div>
 
       <div class="widget-header">
-        <p>Нажимай на куски, чтобы выдвинуть их, затем двигай ползунок</p>
+        <p>Нажимай на куски, чтобы выдвинуть их, затем меняй количество частей</p>
       </div>
 
       <div class="fraction-display" id="fractionDisplay"></div>
 
       <div class="stage">
-        <svg id="stageSvg" viewBox="-240 -175 480 350"></svg>
+        <svg id="stageSvg" viewBox="-240 -155 480 315"></svg>
       </div>
 
       <div class="controls">
         <div class="slider-row">
-          <span>На сколько частей делим:</span>
-          <span class="slider-badge" id="partsLabel">4</span>
+          <span>На сколько частей делим (1–50):</span>
+          <input type="number" id="partsInput" min="1" max="50" value="4" class="parts-input" title="Введи число от 1 до 50">
         </div>
         <input type="range" id="partsSlider" min="1" max="50" value="4" step="1">
 
@@ -383,27 +496,97 @@
       </div>
     </div>
 
-    <div class="hint-box">
-      <h3>Что произошло?</h3>
-      <p>Неважно, делишь ты торт или шоколадку, на <strong>6</strong> частей или на <strong>50</strong> — выбранный кусок внутри белой лазерной рамки <strong>остаётся точно такого же размера</strong>. Меняется только количество маленьких долек внутри него.</p>
+    <!-- 2. ТЕОРИЯ -->
+    <h2 class="section-heading">📘 Короткая теория</h2>
+    <div class="theory-grid">
+      <div class="card">
+        <h3>Из чего состоит дробь?</h3>
+        <p>В записи <strong>a / b</strong> нижнее число <strong>b (знаменатель)</strong> показывает, на сколько равных частей разделили целое. Верхнее число <strong>a (числитель)</strong> — сколько таких частей мы взяли.</p>
+      </div>
+      <div class="card">
+        <h3>Сокращение дробей</h3>
+        <p>Если числитель и знаменатель делятся на одно и то же число, дробь можно упростить. Например: <strong>6/12 = 3/6 = 1/2</strong> — это ровно половина торта!</p>
+      </div>
+      <div class="card">
+        <h3>Сравнение дробей</h3>
+        <p>Если знаменатели одинаковые, больше та дробь, у которой <strong>больше числитель</strong> (3/8 &lt; 5/8). Если одинаковые числители — больше та, у которой <strong>меньше знаменатель</strong> (1/3 &gt; 1/6).</p>
+      </div>
+    </div>
+
+    <!-- 3. ТЕСТ -->
+    <h2 class="section-heading">✅ Быстрый тест</h2>
+
+    <div class="quiz-card" data-answer="2" data-ok="Верно! Знаменатель (нижнее число) показывает, на сколько равных частей разделили целое." data-err="Не совсем. Верхнее число — это числитель (сколько взяли), а на сколько разделили — показывает знаменатель.">
+      <div class="quiz-q">1. Какое число в дроби 3/7 показывает, на сколько равных частей разделили торт?</div>
+      <div class="quiz-options">
+        <button class="opt-btn" data-idx="1">3 (числитель)</button>
+        <button class="opt-btn" data-idx="2">7 (знаменатель)</button>
+        <button class="opt-btn" data-idx="3">10 (их сумма)</button>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-card" data-answer="2" data-ok="Отлично! 1/3 умножили на 2 (и верх, и низ) — получили 2/6." data-err="Попробуй проверить на торте выше: выбери 1 из 3 и сдвинь ползунок на 6.">
+      <div class="quiz-q">2. Какая дробь равна 1/3?</div>
+      <div class="quiz-options">
+        <button class="opt-btn" data-idx="1">2/5</button>
+        <button class="opt-btn" data-idx="2">2/6</button>
+        <button class="opt-btn" data-idx="3">3/6</button>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-card" data-answer="1" data-ok="Правильно! Чем меньше частей, тем крупнее каждый кусок: 1/4 больше, чем 1/10." data-err="Представь торт: если поделить его на 4 куска, один кусок будет намного больше, чем если поделить на 10.">
+      <div class="quiz-q">3. Что больше: 1/4 торта или 1/10 торта?</div>
+      <div class="quiz-options">
+        <button class="opt-btn" data-idx="1">1/4 больше</button>
+        <button class="opt-btn" data-idx="2">1/10 больше</button>
+        <button class="opt-btn" data-idx="3">Они равны</button>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <!-- 4. ЗАДАЧИ -->
+    <h2 class="section-heading">✍️ Задачи для самостоятельного решения</h2>
+
+    <div class="task-card" data-answer="4">
+      <div class="quiz-q">Задача 1. В коробке 12 пирожных. Съели 1/3 часть всех пирожных. Сколько пирожных съели?</div>
+      <div class="task-row">
+        <input type="text" class="task-input" placeholder="Ответ">
+        <button class="check-btn">Проверить</button>
+        <button class="hint-toggle">Показать подсказку</button>
+      </div>
+      <div class="hint-text">Чтобы найти 1/3 от 12, нужно разделить 12 на 3.</div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="task-card" data-answer="15">
+      <div class="quiz-q">Задача 2. Шоколадку разделили на 50 долек. Аня взяла 3/10 шоколадки. Сколько долек взяла Аня?</div>
+      <div class="task-row">
+        <input type="text" class="task-input" placeholder="Ответ">
+        <button class="check-btn">Проверить</button>
+        <button class="hint-toggle">Показать подсказку</button>
+      </div>
+      <div class="hint-text">Сначала найди 1/10 от 50 (50 : 10 = 5 долек), а затем умножь на 3.</div>
+      <div class="feedback"></div>
     </div>
   </main>
 
   <script>
   (function() {
+    // === ИНТЕРАКТИВНЫЙ ТОРТ И ШОКОЛАДКА ===
     const svg = document.getElementById('stageSvg');
     const slider = document.getElementById('partsSlider');
-    const partsLabel = document.getElementById('partsLabel');
+    const partsInput = document.getElementById('partsInput');
     const fractionDisplay = document.getElementById('fractionDisplay');
     const doubleBtn = document.getElementById('doubleBtn');
     const resetBtn = document.getElementById('resetBtn');
     const modeBtns = document.querySelectorAll('.mode-btn');
 
-    let mode = 'cake'; // 'cake' | 'bar'
+    let mode = 'cake';
     let N = parseInt(slider.value, 10);
     let baseSelection = { num: 0, den: N };
-    let selectedArcs = []; // интервалы [0, 1]
-
+    let selectedArcs = [];
     const NS = 'http://www.w3.org/2000/svg';
 
     function el(tag, attrs = {}) {
@@ -419,11 +602,8 @@
       for (let i = 1; i < sorted.length; i++) {
         const prev = merged[merged.length - 1];
         const curr = sorted[i];
-        if (curr.start <= prev.end + 1e-6) {
-          prev.end = Math.max(prev.end, curr.end);
-        } else {
-          merged.push({ ...curr });
-        }
+        if (curr.start <= prev.end + 1e-6) prev.end = Math.max(prev.end, curr.end);
+        else merged.push({ ...curr });
       }
       return merged;
     }
@@ -434,14 +614,12 @@
     }
 
     function togglePiece(i) {
-      const s0 = i / N;
-      const s1 = (i + 1) / N;
+      const s0 = i / N, s1 = (i + 1) / N;
       if (isSelected(s0, s1)) {
         const next = [];
         for (const arc of selectedArcs) {
-          if (arc.end <= s0 + 1e-6 || arc.start >= s1 - 1e-6) {
-            next.push(arc);
-          } else {
+          if (arc.end <= s0 + 1e-6 || arc.start >= s1 - 1e-6) next.push(arc);
+          else {
             if (arc.start < s0 - 1e-6) next.push({ start: arc.start, end: s0 });
             if (arc.end > s1 + 1e-6) next.push({ start: s1, end: arc.end });
           }
@@ -452,9 +630,7 @@
         selectedArcs = normalizeArcs(selectedArcs);
       }
       let count = 0;
-      for (let k = 0; k < N; k++) {
-        if (isSelected(k / N, (k + 1) / N)) count++;
-      }
+      for (let k = 0; k < N; k++) if (isSelected(k / N, (k + 1) / N)) count++;
       baseSelection = { num: count, den: N };
       render();
     }
@@ -465,8 +641,7 @@
           <span class="num">${selectedCount}</span>
           <span class="line"></span>
           <span class="den">${N}</span>
-        </div>
-      `;
+        </div>`;
       if (baseSelection.num > 0 && baseSelection.den !== N) {
         const sameRatio = Math.abs((selectedCount / N) - (baseSelection.num / baseSelection.den)) < 1e-4;
         if (sameRatio) {
@@ -477,20 +652,15 @@
               <span class="den">${baseSelection.den}</span>
             </div>
             <span class="frac-eq">=</span>
-            ${html}
-          `;
+            ${html}`;
         }
       }
       fractionDisplay.innerHTML = html;
     }
 
-    // === РЕЖИМ 1: ОБЪЁМНЫЙ ТОРТ (вид 3/4: сверху и сбоку) ===
     function renderCake() {
       svg.setAttribute('viewBox', '-240 -155 480 315');
-      const rx = 165;      // ширина овала
-      const ry = 88;       // высота овала (перспектива сверху и сбоку)
-      const H = 64;        // толщина коржа (боковая стенка)
-      const cy = -18;      // смещение центра вверх
+      const rx = 165, ry = 88, H = 64, cy = -18;
 
       const defs = el('defs');
       const topGrad = el('radialGradient', { id: 'pinkTop', cx: '40%', cy: '35%', r: '70%' });
@@ -509,17 +679,13 @@
       defs.appendChild(sideGrad);
       svg.appendChild(defs);
 
-      // Тарелка под тортом (3D эллипс)
       svg.appendChild(el('ellipse', {
         cx: 0, cy: cy + H + 12, rx: rx + 32, ry: ry + 20,
         fill: '#2b2345', stroke: 'rgba(255,255,255,0.12)', 'stroke-width': 2
       }));
 
       function pt(angle, scale = 1, yOff = 0) {
-        return {
-          x: Math.cos(angle) * rx * scale,
-          y: cy + Math.sin(angle) * ry * scale + yOff
-        };
+        return { x: Math.cos(angle) * rx * scale, y: cy + Math.sin(angle) * ry * scale + yOff };
       }
 
       const startOffset = -Math.PI / 2;
@@ -535,131 +701,77 @@
         pieces.push({ i, a0, a1, mid, sel, depth: Math.sin(mid) });
       }
 
-      // Сортируем от дальних к ближним (Painter's algorithm для 3D)
       pieces.sort((a, b) => (a.sel - b.sel) || (a.depth - b.depth));
 
       for (const p of pieces) {
         const { i, a0, a1, mid, sel } = p;
         const g = el('g', { class: 'slice-group' });
         const pull = sel ? 26 : 0;
-        const dx = Math.cos(mid) * pull;
-        const dy = Math.sin(mid) * pull * 0.65;
-        g.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+        g.style.transform = `translate(${(Math.cos(mid) * pull).toFixed(1)}px, ${(Math.sin(mid) * pull * 0.65).toFixed(1)}px)`;
 
-        const p0 = pt(a0);
-        const p1 = pt(a1);
-        const p0b = pt(a0, 1, H);
-        const p1b = pt(a1, 1, H);
+        const p0 = pt(a0), p1 = pt(a1), p0b = pt(a0, 1, H), p1b = pt(a1, 1, H);
         const largeArc = (a1 - a0) > Math.PI ? 1 : 0;
 
-        // Внешняя изогнутая стенка (бисквит + розовая прослойка)
         const sideD = N === 1
           ? `M ${-rx} ${cy} L ${-rx} ${cy + H} A ${rx} ${ry} 0 0 0 ${rx} ${cy + H} L ${rx} ${cy} A ${rx} ${ry} 0 0 1 ${-rx} ${cy} Z`
           : `M ${p0.x.toFixed(1)} ${p0.y.toFixed(1)} L ${p0b.x.toFixed(1)} ${p0b.y.toFixed(1)} A ${rx} ${ry} 0 ${largeArc} 1 ${p1b.x.toFixed(1)} ${p1b.y.toFixed(1)} L ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} A ${rx} ${ry} 0 ${largeArc} 0 ${p0.x.toFixed(1)} ${p0.y.toFixed(1)} Z`;
+        g.appendChild(el('path', { d: sideD, fill: 'url(#cakeSide)', stroke: '#8a5233', 'stroke-width': N > 25 ? 0.4 : 0.8 }));
 
-        g.appendChild(el('path', {
-          d: sideD,
-          fill: 'url(#cakeSide)',
-          stroke: '#8a5233',
-          'stroke-width': N > 25 ? 0.4 : 0.8
-        }));
-
-        // Верхняя часть (розовый крем)
         const topD = N === 1
           ? `M 0 ${cy - ry} A ${rx} ${ry} 0 1 1 0 ${cy + ry} A ${rx} ${ry} 0 1 1 0 ${cy - ry} Z`
           : `M 0 ${cy} L ${p0.x.toFixed(1)} ${p0.y.toFixed(1)} A ${rx} ${ry} 0 ${largeArc} 1 ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} Z`;
+        g.appendChild(el('path', { d: topD, fill: 'url(#pinkTop)', stroke: '#c92a6a', 'stroke-width': N > 25 ? 0.6 : 1.1 }));
 
-        g.appendChild(el('path', {
-          d: topD,
-          fill: 'url(#pinkTop)',
-          stroke: '#c92a6a',
-          'stroke-width': N > 25 ? 0.6 : 1.1
-        }));
-
-        // Если кусок выдвинут, показываем боковые срезы (внутренность торта)
         if (sel && N > 1) {
-          g.appendChild(el('path', {
-            d: `M 0 ${cy} L ${p0.x.toFixed(1)} ${p0.y.toFixed(1)} L ${p0b.x.toFixed(1)} ${p0b.y.toFixed(1)} L 0 ${cy + H} Z`,
-            fill: '#f0c097', stroke: '#c98e63', 'stroke-width': 0.8
-          }));
-          g.appendChild(el('path', {
-            d: `M 0 ${cy} L ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} L ${p1b.x.toFixed(1)} ${p1b.y.toFixed(1)} L 0 ${cy + H} Z`,
-            fill: '#e6ae80', stroke: '#c98e63', 'stroke-width': 0.8
-          }));
+          g.appendChild(el('path', { d: `M 0 ${cy} L ${p0.x.toFixed(1)} ${p0.y.toFixed(1)} L ${p0b.x.toFixed(1)} ${p0b.y.toFixed(1)} L 0 ${cy + H} Z`, fill: '#f0c097', stroke: '#c98e63', 'stroke-width': 0.8 }));
+          g.appendChild(el('path', { d: `M 0 ${cy} L ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} L ${p1b.x.toFixed(1)} ${p1b.y.toFixed(1)} L 0 ${cy + H} Z`, fill: '#e6ae80', stroke: '#c98e63', 'stroke-width': 0.8 }));
         }
 
-        // Свечки (рисуем, когда куски достаточно широкие, до 16 частей)
         if (N <= 16) {
           const cPos = pt(mid, 0.58);
           const candleG = el('g', { transform: `translate(${cPos.x.toFixed(1)}, ${cPos.y.toFixed(1)})` });
           candleG.appendChild(el('rect', { x: -3.5, y: -28, width: 7, height: 28, rx: 2, fill: '#fff5f8', stroke: '#ff5c97', 'stroke-width': 1 }));
           candleG.appendChild(el('line', { x1: -3.5, y1: -18, x2: 3.5, y2: -14, stroke: '#ff5c97', 'stroke-width': 2 }));
           candleG.appendChild(el('line', { x1: -3.5, y1: -9, x2: 3.5, y2: -5, stroke: '#ff5c97', 'stroke-width': 2 }));
-          candleG.appendChild(el('path', {
-            d: 'M 0 -30 C 4 -36, 4 -42, 0 -46 C -4 -42, -4 -36, 0 -30 Z',
-            fill: '#ffd43b', class: 'flame'
-          }));
+          candleG.appendChild(el('path', { d: 'M 0 -30 C 4 -36, 4 -42, 0 -46 C -4 -42, -4 -36, 0 -30 Z', fill: '#ffd43b', class: 'flame' }));
           g.appendChild(candleG);
         }
 
-        // Белая лазерная рамка на выбранном куске
-        if (sel) {
-          g.appendChild(el('path', { d: topD, class: 'laser-border' }));
-        }
-
+        if (sel) g.appendChild(el('path', { d: topD, class: 'laser-border' }));
         g.addEventListener('click', () => togglePiece(i));
         svg.appendChild(g);
       }
-
       updateFormula(selectedCount);
     }
 
-    // === РЕЖИМ 2: ШОКОЛАДКА (удобно даже на 50 частей!) ===
     function renderBar() {
       svg.setAttribute('viewBox', '-230 -115 460 230');
-      const totalW = 420;
-      const totalH = 140;
-      const startX = -totalW / 2;
-      const startY = -totalH / 2;
+      const totalW = 420, totalH = 140, startX = -totalW / 2, startY = -totalH / 2;
 
-      // Обёртка/тень снизу
       svg.appendChild(el('rect', {
         x: startX - 6, y: startY - 6, width: totalW + 12, height: totalH + 18,
         rx: 14, fill: '#2a2240', stroke: 'rgba(255,255,255,0.12)', 'stroke-width': 1.5
       }));
 
-      // Для наглядности большие числа выкладываем в сетку, но логика интервалов остаётся точной
-      const cols = N <= 10 ? N : (N <= 20 ? Math.ceil(N / 2) : (N <= 30 ? 10 : 10));
+      const cols = N <= 10 ? N : (N <= 20 ? Math.ceil(N / 2) : 10);
       const rows = Math.ceil(N / cols);
-      const cellW = totalW / cols;
-      const cellH = totalH / rows;
-
+      const cellW = totalW / cols, cellH = totalH / rows;
       const selectedGroups = [];
       let selectedCount = 0;
 
       for (let i = 0; i < N; i++) {
         const sel = isSelected(i / N, (i + 1) / N);
         if (sel) selectedCount++;
-
-        const col = i % cols;
-        const row = Math.floor(i / cols);
-        const x = startX + col * cellW;
-        const y = startY + row * cellH;
-
+        const x = startX + (i % cols) * cellW;
+        const y = startY + Math.floor(i / cols) * cellH;
         const g = el('g', { class: 'slice-group' });
-        if (sel) {
-          g.style.transform = `translateY(-14px)`;
-        }
+        if (sel) g.style.transform = `translateY(-14px)`;
 
-        // Основная плитка шоколада
         g.appendChild(el('rect', {
           x: x + 1, y: y + 1, width: Math.max(cellW - 2, 2), height: Math.max(cellH - 2, 2),
-          rx: N > 25 ? 2 : 5,
-          fill: sel ? '#8d5535' : '#633722',
-          stroke: '#3e2012', 'stroke-width': 1
+          rx: N > 25 ? 2 : 5, fill: sel ? '#8d5535' : '#633722', stroke: '#3e2012', 'stroke-width': 1
         }));
 
-        // Блик сверху на дольке
         if (cellW > 14 && cellH > 18) {
           g.appendChild(el('rect', {
             x: x + 4, y: y + 4, width: cellW - 8, height: cellH - 8,
@@ -678,16 +790,24 @@
         if (sel) selectedGroups.push(g);
         else svg.appendChild(g);
       }
-
       selectedGroups.forEach(g => svg.appendChild(g));
       updateFormula(selectedCount);
     }
 
     function render() {
       svg.innerHTML = '';
-      partsLabel.textContent = N;
       if (mode === 'cake') renderCake();
       else renderBar();
+    }
+
+    function setParts(val) {
+      let num = parseInt(val, 10);
+      if (isNaN(num)) return;
+      num = Math.max(1, Math.min(50, num));
+      N = num;
+      slider.value = N;
+      partsInput.value = N;
+      render();
     }
 
     modeBtns.forEach(btn => {
@@ -699,24 +819,63 @@
       });
     });
 
-    slider.addEventListener('input', () => {
-      N = parseInt(slider.value, 10);
-      render();
-    });
-
-    doubleBtn.addEventListener('click', () => {
-      N = Math.min(N * 2, 50);
-      slider.value = N;
-      render();
-    });
-
+    slider.addEventListener('input', () => setParts(slider.value));
+    partsInput.addEventListener('input', () => setParts(partsInput.value));
+    doubleBtn.addEventListener('click', () => setParts(N * 2));
     resetBtn.addEventListener('click', () => {
       selectedArcs = [];
       baseSelection = { num: 0, den: N };
       render();
     });
-
     render();
+
+    // === ТЕСТ ===
+    document.querySelectorAll('.quiz-card').forEach(card => {
+      const correct = card.dataset.answer;
+      const fb = card.querySelector('.feedback');
+      const btns = card.querySelectorAll('.opt-btn');
+      btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          btns.forEach(b => b.classList.remove('correct', 'wrong'));
+          if (btn.dataset.idx === correct) {
+            btn.classList.add('correct');
+            fb.className = 'feedback ok';
+            fb.textContent = '✓ ' + card.dataset.ok;
+          } else {
+            btn.classList.add('wrong');
+            fb.className = 'feedback err';
+            fb.textContent = '✗ ' + card.dataset.err;
+          }
+        });
+      });
+    });
+
+    // === ЗАДАЧИ ===
+    document.querySelectorAll('.task-card').forEach(card => {
+      const ans = card.dataset.answer.trim();
+      const input = card.querySelector('.task-input');
+      const btn = card.querySelector('.check-btn');
+      const fb = card.querySelector('.feedback');
+      const hintBtn = card.querySelector('.hint-toggle');
+      const hintText = card.querySelector('.hint-text');
+
+      btn.addEventListener('click', () => {
+        const val = input.value.trim();
+        if (val === ans) {
+          fb.className = 'feedback ok';
+          fb.textContent = '✓ Отлично! Всё верно.';
+        } else {
+          fb.className = 'feedback err';
+          fb.textContent = '✗ Пока неверно. Попробуй ещё раз или открой подсказку.';
+        }
+      });
+
+      hintBtn.addEventListener('click', () => {
+        const shown = hintText.style.display === 'block';
+        hintText.style.display = shown ? 'none' : 'block';
+        hintBtn.textContent = shown ? 'Показать подсказку' : 'Скрыть подсказку';
+      });
+    });
   })();
   </script>
 </body>
