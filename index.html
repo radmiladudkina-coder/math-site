@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Математика. Интерактив (5–7 классы)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --text: #161b26;
+      --muted: #5f6b7d;
+      --primary: #3b5bfd;
+      --primary-light: #eef2ff;
+      --accent: #ff5c97;
+      --accent-light: #fff0f6;
+      --success: #12b886;
+      --border: #e3e8f2;
+      --radius: 20px;
+      --shadow: 0 10px 30px rgba(22, 27, 38, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* Шапка */
+    header {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #3b5bfd, #ff5c97);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    /* Переключатели классов */
+    .tabs {
+      display: flex;
+      background: #edf0f7;
+      padding: 4px;
+      border-radius: 14px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Основной контент */
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 40px 24px 72px;
+    }
+
+    .hero {
+      margin-bottom: 36px;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 620px;
+    }
+
+    /* Секции классов */
+    .class-panel {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .class-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-title {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 700;
+      margin: 28px 0 14px;
+    }
+
+    /* Сетка карточек тем */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+      box-shadow: 0 16px 36px rgba(59, 91, 253, 0.12);
+    }
+
+    .card.locked {
+      opacity: 0.72;
+      cursor: default;
+    }
+
+    .card.locked:hover {
+      transform: none;
+      border-color: var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--primary-light);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+    }
+
+    .card.featured .card-icon {
+      background: var(--accent-light);
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .badge-ready {
+      background: #e6fcf5;
+      color: #099268;
+    }
+
+    .badge-soon {
+      background: #f1f3f5;
+      color: #868e96;
+    }
+
+    .card h3 {
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+      flex-grow: 1;
+    }
+
+    .card-action {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .card.featured {
+      border: 2px solid #ffb6d5;
+    }
+
+    .card.featured:hover {
+      border-color: var(--accent);
+      box-shadow: 0 16px 36px rgba(255, 92, 151, 0.16);
+    }
+
+    .card.featured .card-action {
+      color: var(--accent);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 24px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-badge">π</div>
+        <span>Математика. Интерактив</span>
+      </a>
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-target="class5">5 класс</button>
+        <button class="tab-btn" data-target="class6">6 класс</button>
+        <button class="tab-btn" data-target="class7">7 класс</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 id="heroTitle">Программа 5 класса</h1>
+      <p id="heroDesc">Никакой зубрёжки — двигай ползунки, нажимай на фигуры и смотри, почему правила работают именно так.</p>
+    </section>
+
+    <!-- 5 КЛАСС -->
+    <section id="class5" class="class-panel active">
+      <div class="section-title">Доступные уроки и темы</div>
+      <div class="grid">
+        <a href="fractions.html" class="card featured">
+          <div class="card-top">
+            <div class="card-icon">🎂</div>
+            <span class="badge badge-ready">Интерактив готов</span>
+          </div>
+          <h3>Обыкновенные дроби</h3>
+          <p>Делим торт с розовым кремом и свечами, выдвигаем куски и смотрим, почему 1/3 = 2/6.</p>
+          <span class="card-action">Открыть урок →</span>
+        </a>
+
+        <div class="card locked">
+          <div class="card-top">
+            <div class="card-icon">🔢</div>
+            <span class="badge badge-soon">Скоро</span>
+          </div>
+          <h3>Натуральные числа</h3>
+          <p>Разряды, округление, порядок действий и простые уравнения.</p>
+        </div>
+
+        <div class="card locked">
+          <div class="card-top">
+            <div class="card-icon">💧</div>
+            <span class="badge badge-soon">Скоро</span>
+          </div>
+          <h3>Десятичные дроби</h3>
+          <p>Запятая, сравнение, сложение, вычитание, умножение и деление.</p>
+        </div>
+
+        <div class="card locked">
+          <div class="card-top">
+            <div class="card-icon">📊</div>
+            <span class="badge badge-soon">Скоро</span>
+          </div>
+          <h3>Проценты</h3>
+          <p>Что такое 1% на шкале и как быстро находить процент от числа.</p>
+        </div>
+
+        <div class="card locked">
+          <div class="card-top">
+            <div class="card-icon">📐</div>
+            <span class="badge badge-soon">Скоро</span>
+          </div>
+          <h3>Наглядная геометрия</h3>
+          <p>Углы с виртуальным транспортиром, площадь и объём фигур.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 КЛАСС -->
+    <section id="class6" class="class-panel">
+      <div class="section-title">Переход к алгебре</div>
+      <div class="grid">
+        <div class="card locked">
+          <div class="card-top">
+            <div class="card-icon">🧩</div>
+            <span class="badge badge-soon">Скоро</span>
+          </div>
+          <h3>Делимость чисел</h3>
+          <p>Признаки делимости, простые числа, НОД и НОК.</p>
+        </div>
+
+        <div class="card locked">
+          <div class="card-top">
+            <div class="card-icon">⚖️</div>
+            <span class="badge badge-soon">Скоро</span>
+          </div>
+          <h3>Отношения и пропорции</h3>
+          <p>Масштаб, прямая и обратная пропорциональность, число π.</p>
+        </div>
+
+        <div class="card locked">
+          <div class="card-top">
+            <div class="card-icon">↔️</div>
+            <span class="badge badge-soon">Скоро</span>
+          </div>
+          <h3>Отрицательные числа</h3>
+          <p>Координатная прямая, модуль числа и действия со знаками.</p>
+        </div>
+
+        <div class="card locked">
+          <div class="card-top">
+            <div class="card-icon">🧮</div>
+            <span class="badge badge-soon">Скоро</span>
+          </div>
+          <h3>Решение уравнений</h3>
+          <p>Раскрытие скобок, подобные слагаемые и перенос через «=».</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 КЛАСС -->
+    <section id="class7" class="class-panel">
+      <div class="section-title">Алгебра</div>
+      <div class="grid">
+        <div class="card locked">
+          <div class="card-top">
+            <div class="card-icon">📈</div>
+            <span class="badge badge-soon">Скоро</span>
+          </div>
+          <h3>Линейная функция y = kx + b</h3>
+          <p>Живой график с ползунками для k и b — меняй наклон и сдвиг.</p>
+        </div>
+
+        <div class="card locked">
+          <div class="card-top">
+            <div class="card-icon">✨</div>
+            <span class="badge badge-soon">Скоро</span>
+          </div>
+          <h3>Формулы сокращённого умножения</h3>
+          <p>Геометрическое доказательство (a + b)² прямо на квадрате.</p>
+        </div>
+
+        <div class="card locked">
+          <div class="card-top">
+            <div class="card-icon">🎯</div>
+            <span class="badge badge-soon">Скоро</span>
+          </div>
+          <h3>Системы линейных уравнений</h3>
+          <p>Пересечение двух прямых и метод подстановки.</p>
+        </div>
+      </div>
+
+      <div class="section-title">Геометрия</div>
+      <div class="grid">
+        <div class="card locked">
+          <div class="card-top">
+            <div class="card-icon">📏</div>
+            <span class="badge badge-soon">Скоро</span>
+          </div>
+          <h3>Смежные углы и параллельные прямые</h3>
+          <p>Секущая и равенство углов при вращении прямой.</p>
+        </div>
+
+        <div class="card locked">
+          <div class="card-top">
+            <div class="card-icon">🔺</div>
+            <span class="badge badge-soon">Скоро</span>
+          </div>
+          <h3>Треугольники</h3>
+          <p>Признаки равенства, медиана, биссектриса, высота и сумма углов.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Интерактивный учебник математики • 5–7 классы
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.class-panel');
+    const heroTitle = document.getElementById('heroTitle');
+
+    const titles = {
+      class5: 'Программа 5 класса',
+      class6: 'Программа 6 класса',
+      class7: 'Программа 7 класса'
+    };
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.target;
+        buttons.forEach(b => b.classList.remove('active'));
+        panels.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(target).classList.add('active');
+        heroTitle.textContent = titles[target];
+      });
+    });
