@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Обыкновенные дроби — Математика. Интерактив</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --text: #161b26;
+      --muted: #5f6b7d;
+      --primary: #3b5bfd;
+      --primary-light: #eef2ff;
+      --accent: #ff5c97;
+      --border: #e3e8f2;
+      --radius: 20px;
+      --shadow: 0 10px 30px rgba(22, 27, 38, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* Шапка (такая же, как на главной) */
+    header {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 14px;
+      background: #edf0f7;
+      padding: 8px 16px;
+      border-radius: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .back-btn:hover {
+      background: #e1e6f2;
+      color: var(--primary);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 17px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #3b5bfd, #ff5c97);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    /* Контент урока */
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 24px 64px;
+    }
+
+    .lesson-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: #fff0f6;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(26px, 4vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .rule-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+      font-size: 15.5px;
+      color: #2b3242;
+    }
+
+    .rule-box strong {
+      color: var(--primary);
+    }
+
+    /* Виджет торта */
+    .cake-widget {
+      background: radial-gradient(circle at top, #221b3a 0%, #130f24 100%);
+      color: #fff;
+      border-radius: 26px;
+      padding: 28px 20px;
+      box-shadow: 0 22px 50px rgba(19, 15, 36, 0.25);
+      text-align: center;
+      user-select: none;
+    }
+
+    .cake-header h2 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffe4f0;
+    }
+
+    .cake-header p {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: #c2b8d9;
+    }
+
+    .fraction-display {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 16px;
+      padding: 10px 24px;
+      margin-bottom: 14px;
+      min-height: 64px;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.05;
+    }
+
+    .frac .num { color: #ff85b3; }
+    .frac .line {
+      width: 100%;
+      min-width: 30px;
+      height: 3px;
+      background: #ffffff;
+      border-radius: 2px;
+      margin: 3px 0;
+    }
+    .frac .den { color: #fff; }
+
+    .frac-eq {
+      font-size: 24px;
+      color: #7df9ff;
+      font-weight: 700;
+    }
+
+    .frac-base {
+      opacity: 0.85;
+    }
+
+    .cake-stage {
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto;
+      aspect-ratio: 1 / 1;
+    }
+
+    .cake-stage svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .slice-group {
+      cursor: pointer;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .laser-border {
+      fill: none;
+      stroke: #ffffff;
+      stroke-width: 4;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      filter: drop-shadow(0 0 6px #ffffff) drop-shadow(0 0 12px #7df9ff);
+      pointer-events: none;
+    }
+
+    .flame {
+      transform-origin: center bottom;
+      animation: flicker 0.9s infinite alternate ease-in-out;
+    }
+
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-3deg); opacity: 0.9; }
+      100% { transform: scale(1.12, 0.95) rotate(3deg); opacity: 1; }
+    }
+
+    .controls {
+      background: rgba(255,255,255,0.06);
+      border-radius: 18px;
+      padding: 18px 22px;
+      margin-top: 12px;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .slider-badge {
+      background: #ff5c97;
+      color: #fff;
+      padding: 3px 13px;
+      border-radius: 999px;
+      font-size: 15px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      -webkit-appearance: none;
+      height: 8px;
+      border-radius: 5px;
+      background: rgba(255,255,255,0.2);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 10px #7df9ff, 0 0 0 4px #ff5c97;
+      cursor: pointer;
+    }
+
+    .buttons-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .cw-btn {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .cw-btn:hover {
+      background: rgba(255,255,255,0.24);
+    }
+
+    .hint-box {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .hint-box h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .hint-box p {
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="back-btn">← Назад к списку тем</a>
+      <a href="index.html" class="logo">
+        <div class="logo-badge">π</div>
+        <span>Математика. Интерактив</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <span class="lesson-tag">5 класс • Урок 1</span>
+    <h1>Обыкновенные дроби</h1>
+
+    <div class="rule-box">
+      <strong>Основное свойство дроби:</strong> если числитель и знаменатель дроби умножить (или разделить) на одно и то же число, величина дроби <strong>не изменится</strong>. Попробуй сам: выбери <strong>1 кусок из 3</strong>, а затем сдвинь ползунок на <strong>6</strong>!
+    </div>
+
+    <div class="cake-widget">
+      <div class="cake-header">
+        <h2>Торт и магия дробей 🎂</h2>
+        <p>Нажимай на куски, чтобы выдвинуть их, затем двигай ползунок</p>
+      </div>
+
+      <div class="fraction-display" id="fractionDisplay"></div>
+
+      <div class="cake-stage">
+        <svg id="cakeSvg" viewBox="-210 -210 420 420"></svg>
+      </div>
+
+      <div class="controls">
+        <div class="slider-row">
+          <span>На сколько частей делим торт:</span>
+          <span class="slider-badge" id="partsLabel">3</span>
+        </div>
+        <input type="range" id="partsSlider" min="1" max="12" value="3" step="1">
+
+        <div class="buttons-row">
+          <button class="cw-btn" id="doubleBtn">Удвоить разрезы (×2)</button>
+          <button class="cw-btn" id="resetBtn">Сбросить выбор</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="hint-box">
+      <h3>Что произошло?</h3>
+      <p>Когда ты двигаешь ползунок с <strong>3</strong> на <strong>6</strong>, сам кусок торта внутри белой лазерной рамки <strong>не стал больше или меньше</strong>. Он просто разрезался пополам: вместо одного большого куска получилось два маленьких, но съесть можно ровно столько же торта! Поэтому <strong>1/3 = 2/6</strong>.</p>
+    </div>
+  </main>
+
+  <script>
+  (function() {
+    const svg = document.getElementById('cakeSvg');
+    const slider = document.getElementById('partsSlider');
+    const partsLabel = document.getElementById('partsLabel');
+    const fractionDisplay = document.getElementById('fractionDisplay');
+    const doubleBtn = document.getElementById('doubleBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    let N = parseInt(slider.value, 10);
+    let baseSelection = { num: 0, den: N };
+    let selectedArcs = [];
+
+    const R = 148;
+    const NS = 'http://www.w3.org/2000/svg';
+
+    function el(tag, attrs = {}) {
+      const node = document.createElementNS(NS, tag);
+      for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+      return node;
+    }
+
+    function polar(r, angleRad) {
+      return { x: r * Math.cos(angleRad), y: r * Math.sin(angleRad) };
+    }
+
+    function slicePath(r, a0, a1) {
+      if (a1 - a0 >= Math.PI * 2 - 0.0001) {
+        return `M 0 ${-r} A ${r} ${r} 0 1 1 0 ${r} A ${r} ${r} 0 1 1 0 ${-r} Z`;
+      }
+      const p0 = polar(r, a0);
+      const p1 = polar(r, a1);
+      const largeArc = (a1 - a0) > Math.PI ? 1 : 0;
+      return `M 0 0 L ${p0.x.toFixed(2)} ${p0.y.toFixed(2)} A ${r} ${r} 0 ${largeArc} 1 ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} Z`;
+    }
+
+    function normalizeArcs(arcs) {
+      if (!arcs.length) return [];
+      const sorted = arcs.slice().sort((x, y) => x.start - y.start);
+      const merged = [ { ...sorted[0] } ];
+      for (let i = 1; i < sorted.length; i++) {
+        const prev = merged[merged.length - 1];
+        const curr = sorted[i];
+        if (curr.start <= prev.end + 1e-6) {
+          prev.end = Math.max(prev.end, curr.end);
+        } else {
+          merged.push({ ...curr });
+        }
+      }
+      return merged;
+    }
+
+    function isSliceSelected(s0, s1) {
+      const mid = (s0 + s1) / 2;
+      return selectedArcs.some(arc => mid >= arc.start - 1e-6 && mid <= arc.end + 1e-6);
+    }
+
+    function toggleSlice(i) {
+      const s0 = i / N;
+      const s1 = (i + 1) / N;
+      if (isSliceSelected(s0, s1)) {
+        const next = [];
+        for (const arc of selectedArcs) {
+          if (arc.end <= s0 + 1e-6 || arc.start >= s1 - 1e-6) {
+            next.push(arc);
+          } else {
+            if (arc.start < s0 - 1e-6) next.push({ start: arc.start, end: s0 });
+            if (arc.end > s1 + 1e-6) next.push({ start: s1, end: arc.end });
+          }
+        }
+        selectedArcs = normalizeArcs(next);
+      } else {
+        selectedArcs.push({ start: s0, end: s1 });
+        selectedArcs = normalizeArcs(selectedArcs);
+      }
+      let count = 0;
+      for (let k = 0; k < N; k++) {
+        if (isSliceSelected(k / N, (k + 1) / N)) count++;
+      }
+      baseSelection = { num: count, den: N };
+      render();
+    }
+
+    function render() {
+      svg.innerHTML = '';
+      partsLabel.textContent = N;
+
+      const defs = el('defs');
+      const frostGrad = el('radialGradient', { id: 'pinkCream', cx: '45%', cy: '40%', r: '65%' });
+      frostGrad.appendChild(el('stop', { offset: '0%', 'stop-color': '#ffb6d5' }));
+      frostGrad.appendChild(el('stop', { offset: '65%', 'stop-color': '#ff77aa' }));
+      frostGrad.appendChild(el('stop', { offset: '100%', 'stop-color': '#e84c88' }));
+      defs.appendChild(frostGrad);
+      svg.appendChild(defs);
+
+      svg.appendChild(el('circle', {
+        cx: 0, cy: 0, r: R + 22,
+        fill: '#2a2342', stroke: 'rgba(255,255,255,0.12)', 'stroke-width': 2
+      }));
+
+      const startOffset = -Math.PI / 2;
+      let selectedCount = 0;
+
+      const selectedFlags = [];
+      for (let i = 0; i < N; i++) {
+        const sel = isSliceSelected(i / N, (i + 1) / N);
+        selectedFlags.push(sel);
+        if (sel) selectedCount++;
+      }
+
+      const selectedGroups = [];
+      for (let i = 0; i < N; i++) {
+        const a0 = startOffset + (i / N) * Math.PI * 2;
+        const a1 = startOffset + ((i + 1) / N) * Math.PI * 2;
+        const midAngle = (a0 + a1) / 2;
+        const isSel = selectedFlags[i];
+
+        const g = el('g', { class: 'slice-group' });
+        const pull = isSel ? 28 : 0;
+        const dx = Math.cos(midAngle) * pull;
+        const dy = Math.sin(midAngle) * pull;
+        g.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+
+        g.appendChild(el('path', {
+          d: slicePath(R, a0, a1),
+          fill: 'url(#pinkCream)',
+          stroke: '#c92a6a',
+          'stroke-width': N > 1 ? 1.5 : 0
+        }));
+
+        if (N === 1) {
+          g.appendChild(el('circle', {
+            cx: 0, cy: 0, r: R - 10, fill: 'none',
+            stroke: '#fff0f6', 'stroke-width': 6, 'stroke-dasharray': '4 10'
+          }));
+        } else {
+          const p0 = polar(R - 10, a0 + 0.04);
+          const p1 = polar(R - 10, a1 - 0.04);
+          const largeArc = (a1 - a0) > Math.PI ? 1 : 0;
+          g.appendChild(el('path', {
+            d: `M ${p0.x.toFixed(1)} ${p0.y.toFixed(1)} A ${R-10} ${R-10} 0 ${largeArc} 1 ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`,
+            fill: 'none', stroke: '#fff0f6', 'stroke-width': 6, 'stroke-linecap': 'round'
+          }));
+        }
+
+        const cPos = polar(R * 0.56, midAngle);
+        const sprinkles = ['#ffe066', '#74c0fc', '#b197fc', '#ffffff'];
+        for (let s = 0; s < 3; s++) {
+          const sr = R * (0.28 + s * 0.16);
+          const sa = a0 + (a1 - a0) * (0.25 + (s % 2) * 0.45);
+          const sp = polar(sr, sa);
+          g.appendChild(el('circle', {
+            cx: sp.x.toFixed(1), cy: sp.y.toFixed(1), r: N > 8 ? 2.2 : 3,
+            fill: sprinkles[(i + s) % sprinkles.length]
+          }));
+        }
+
+        const candleBody = el('g', { transform: `translate(${cPos.x.toFixed(1)}, ${cPos.y.toFixed(1)})` });
+        candleBody.appendChild(el('circle', { cx: 0, cy: 0, r: N > 9 ? 5 : 7, fill: '#fff8fb', stroke: '#ff5c97', 'stroke-width': 1.5 }));
+        candleBody.appendChild(el('path', {
+          d: 'M 0 -4 C 4 -10, 4 -14, 0 -18 C -4 -14, -4 -10, 0 -4 Z',
+          fill: '#ffd43b',
+          class: 'flame'
+        }));
+        candleBody.appendChild(el('circle', { cx: 0, cy: -9, r: 2, fill: '#fff' }));
+        g.appendChild(candleBody);
+
+        if (isSel) {
+          g.appendChild(el('path', {
+            d: slicePath(R, a0, a1),
+            class: 'laser-border'
+          }));
+        }
+
+        g.addEventListener('click', () => toggleSlice(i));
+        if (isSel) {
+          selectedGroups.push(g);
+        } else {
+          svg.appendChild(g);
+        }
+      }
+
+      selectedGroups.forEach(g => svg.appendChild(g));
+
+      let html = `
+        <div class="frac">
+          <span class="num">${selectedCount}</span>
+          <span class="line"></span>
+          <span class="den">${N}</span>
+        </div>
+      `;
+      if (baseSelection.num > 0 && baseSelection.den !== N) {
+        const sameRatio = Math.abs((selectedCount / N) - (baseSelection.num / baseSelection.den)) < 1e-4;
+        if (sameRatio) {
+          html = `
+            <div class="frac frac-base">
+              <span class="num">${baseSelection.num}</span>
+              <span class="line"></span>
+              <span class="den">${baseSelection.den}</span>
+            </div>
+            <span class="frac-eq">=</span>
+            ${html}
+          `;
+        }
+      }
+      fractionDisplay.innerHTML = html;
+    }
+
+    slider.addEventListener('input', () => {
+      N = parseInt(slider.value, 10);
+      render();
+    });
+
+    doubleBtn.addEventListener('click', () => {
+      if (N * 2 <= 12) {
+        N *= 2;
+        slider.value = N;
+        render();
+      } else {
+        N = 12;
+        slider.value = 12;
+        render();
+      }
+    });
+
+    resetBtn.addEventListener('click', () => {
+      selectedArcs = [];
+      baseSelection = { num: 0, den: N };
+      render();
+    });
+
+    render();
+  })();
+  </script>
+</body>
+</html>
